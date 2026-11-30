@@ -1,0 +1,36 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b0314; }
+    #db-glow { position: absolute; left: -200px; top: 400px; width: 1480px; height: 1100px; border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(255,45,135,.55), rgba(155,92,255,.3) 40%, transparent 70%); filter: blur(30px); }
+    #db-box { position: absolute; left: 120px; top: 650px; width: 768px; text-align: center; color: #fff; }
+    #db-small { font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 58px; letter-spacing: .2em; color: #ffc531; }
+    #db-big { margin-top: 20px; font-family: "Archivo Black", sans-serif; font-size: 170px; line-height: .95;
+      text-shadow: 0 0 30px rgba(255,255,255,.8), 0 0 90px rgba(255,45,135,.95); }
+    #db-fw { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="debut" data-width="1080" data-height="1920">
+    <div id="db-glow"></div>
+    <div id="db-fw" data-layout-ignore></div>
+    <div id="db-box">
+      <div id="db-small">ET CE N'EST QUE</div>
+      <div id="db-big">LE<br />DÉBUT</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#db-glow", { opacity: 0.3, scale: 0.8 }, { opacity: 1, scale: 1.1, duration: 1.45, ease: "sine.out" }, 0);
+      tl.fromTo("#db-small", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.45, ease: "power3.out" }, 0.05);
+      tl.fromTo("#db-big", { scale: 3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "power4.out" }, 0.7);
+      tl.fromTo("#db-box", { x: 0 }, { keyframes: [{ x: -16, duration: 0.04 }, { x: 14, duration: 0.04 }, { x: -6, duration: 0.04 }, { x: 0, duration: 0.04 }] }, 1.0);
+      // Fireworks: three radial bursts
+      const box = document.getElementById("db-fw");
+      [[260, 420, 0.15, 5], [820, 360, 0.4, 6], [540, 1500, 0.72, 7]].forEach(function (b) {
+        const parts = FX.confetti(box, 34, b[3]);
+        FX.burst(tl, parts, b[2], b[0], b[1], { spread: 420, lift: 520, fall: 500, dur: 1.0 });
+      });
+      window.__timelines["debut"] = tl;
+    })();
+  </script>
+</template>

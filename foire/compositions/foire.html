@@ -1,0 +1,31 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #fo-sign { position: absolute; left: 120px; top: 310px; width: 768px; text-align: center; }
+    #fo-title { font-family: "Archivo Black", sans-serif; font-size: 112px; line-height: 1; color: #fff; letter-spacing: .02em;
+      text-shadow: 0 0 18px #fff, 0 0 40px #ff2d87, 0 0 90px #ff2d87; }
+    #fo-sub { display: inline-block; margin-top: 10px; padding: 8px 30px; border-radius: 14px; background: #ffc531; color: #12051f;
+      font-family: "Archivo Black", sans-serif; font-size: 62px; letter-spacing: .04em; box-shadow: 0 10px 34px rgba(255,197,49,.6); }
+    #fo-conf { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="foire" data-width="1080" data-height="1920">
+    <div id="fo-sign">
+      <div id="fo-title">LA FOIRE</div>
+      <div id="fo-sub">DES JEUNES</div>
+    </div>
+    <div id="fo-conf" data-layout-ignore></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // local time: 0 = 2.35s. "foire" ~3.0 -> 0.65 ; "jeunes" ~4.6 -> 2.25 ; "festive" ~6.6 -> 4.25
+      tl.fromTo("#fo-title", { scale: 0.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(2.4)" }, 0.6);
+      tl.to("#fo-title", { keyframes: [{ opacity: 0.55, duration: 0.05 }, { opacity: 1, duration: 0.05 }, { opacity: 0.7, duration: 0.04 }, { opacity: 1, duration: 0.06 }] }, 0.98);
+      tl.fromTo("#fo-sub", { y: 40, opacity: 0, scale: 0.7 }, { y: 0, opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.2)" }, 2.2);
+      const parts = FX.confetti(document.getElementById("fo-conf"), 60, 9);
+      FX.burst(tl, parts, 3.3, 540, 520, { spread: 640, lift: 500, fall: 1500, dur: 2.0 });
+      tl.to("#fo-sign", { y: -30, opacity: 0, duration: 0.3, ease: "power2.in" }, 6.85);
+      window.__timelines["foire"] = tl;
+    })();
+  </script>
+</template>

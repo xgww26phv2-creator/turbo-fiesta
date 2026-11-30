@@ -1,0 +1,45 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #12051f; }
+    #dt-bg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; transform-origin: 70% 35%; }
+    #dt-shade { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, rgba(18,5,31,.55), rgba(18,5,31,.88) 75%); }
+    #dt-box { position: absolute; left: 90px; top: 560px; width: 900px; text-align: center; color: #fff; }
+    #dt-label { font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 46px; letter-spacing: .28em; color: #ffc531; }
+    #dt-row { margin-top: 40px; display: flex; justify-content: center; gap: 34px; }
+    .dt-tile { width: 250px; height: 300px; border-radius: 34px; background: #fff; color: #12051f; position: relative; overflow: hidden;
+      font-family: "Archivo Black", sans-serif; font-size: 150px; line-height: 340px; box-shadow: 0 20px 60px rgba(255,45,135,.55), 0 0 0 6px rgba(255,197,49,.9); }
+    .dt-tile::before { content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 64px; background: linear-gradient(90deg,#ff2d87,#ff6b1a); }
+    #dt-month { margin-top: 44px; font-family: "Archivo Black", sans-serif; font-size: 96px; letter-spacing: .06em;
+      text-shadow: 0 0 26px rgba(255,45,135,.9), 0 0 60px rgba(155,92,255,.8); }
+    #dt-conf { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="dates" data-width="1080" data-height="1920">
+    <img id="dt-bg" src="assets/bg-fair.jpg" alt="" />
+    <div id="dt-shade"></div>
+    <div id="dt-box">
+      <div id="dt-label">PENDANT LES FÊTES</div>
+      <div id="dt-row">
+        <div class="dt-tile" id="dt-25">25</div>
+        <div class="dt-tile" id="dt-26">26</div>
+        <div class="dt-tile" id="dt-27">27</div>
+      </div>
+      <div id="dt-month" data-var-text="month">DÉCEMBRE</div>
+    </div>
+    <div id="dt-conf" data-layout-ignore></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#dt-bg", { scale: 1.35 }, { scale: 1.15, duration: 1.7, ease: "power1.out" }, 0);
+      tl.fromTo("#dt-label", { y: -40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25, ease: "power3.out" }, 0.02);
+      ["#dt-25", "#dt-26", "#dt-27"].forEach(function (s, i) {
+        tl.fromTo(s, { rotationX: -95, y: -80, opacity: 0 }, { rotationX: 0, y: 0, opacity: 1, duration: 0.32, ease: "back.out(2)" }, 0.12 + i * 0.16);
+      });
+      tl.fromTo("#dt-month", { scale: 1.8, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.28, ease: "power4.out" }, 0.62);
+      tl.to(".dt-tile", { scale: 1.05, duration: 0.25, yoyo: true, repeat: 1, stagger: 0.06, ease: "sine.inOut" }, 0.95);
+      const parts = FX.confetti(document.getElementById("dt-conf"), 50, 21);
+      FX.burst(tl, parts, 0.55, 540, 1500, { spread: 600, lift: 1100, fall: 1200, dur: 1.1 });
+      window.__timelines["dates"] = tl;
+    })();
+  </script>
+</template>

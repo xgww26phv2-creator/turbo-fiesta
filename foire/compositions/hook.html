@@ -1,0 +1,39 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #12051f; }
+    #hk-bg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; transform-origin: 50% 40%; }
+    #hk-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18,5,31,.25) 0%, rgba(18,5,31,.55) 40%, rgba(18,5,31,.7) 70%, rgba(18,5,31,.35) 100%); }
+    #hk-text { position: absolute; left: 120px; top: 560px; width: 768px; text-align: center; color: #fff; }
+    #hk-l1 { font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 62px; line-height: 1.05; letter-spacing: .01em; text-transform: uppercase; text-shadow: 0 6px 24px rgba(0,0,0,.6); }
+    #hk-mood { display: inline-block; margin-top: 18px; font-family: "Archivo Black", sans-serif; font-size: 200px; line-height: .95; color: #ffc531; -webkit-text-stroke: 8px #12051f; paint-order: stroke fill;
+      text-shadow: 0 0 30px rgba(255,197,49,.85), 0 0 80px rgba(255,45,135,.8), 0 10px 0 #ff2d87; transform-origin: 50% 60%; }
+    #hk-l3 { margin-top: 26px; display: inline-block; padding: 14px 34px; background: #ff2d87; border-radius: 18px; font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 52px; text-transform: uppercase; box-shadow: 0 12px 40px rgba(255,45,135,.55); }
+    #hk-conf { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <img id="hk-bg" src="assets/bg-fair.jpg" alt="" />
+    <div id="hk-shade"></div>
+    <div id="hk-text">
+      <div id="hk-l1">Et si on changeait<br />un peu de</div>
+      <div id="hk-mood">MOOD</div><br />
+      <div id="hk-l3">pendant les fêtes ?</div>
+    </div>
+    <div id="hk-conf" data-layout-ignore></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#hk-bg", { scale: 1.28 }, { scale: 1.06, duration: 2.35, ease: "power2.out" }, 0);
+      // Line 1 is already on screen at frame 0 (thumbnail), then breathes
+      tl.fromTo("#hk-l1", { scale: 1.06 }, { scale: 1, duration: 0.6, ease: "power3.out" }, 0);
+      tl.fromTo("#hk-mood", { scale: 2.6, opacity: 0, rotation: -8 }, { scale: 1, opacity: 1, rotation: -3, duration: 0.32, ease: "back.out(2.2)" }, 1.05);
+      tl.fromTo("#hk-text", { x: 0, y: 0 }, { keyframes: [{ x: -14, y: 8, duration: 0.04 }, { x: 12, y: -6, duration: 0.04 }, { x: -6, y: 4, duration: 0.04 }, { x: 0, y: 0, duration: 0.05 }] }, 1.33);
+      tl.fromTo("#hk-l3", { y: 60, opacity: 0, scale: 0.8 }, { y: 0, opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 1.5);
+      tl.to("#hk-mood", { scale: 1.08, duration: 0.6, ease: "sine.inOut", yoyo: true, repeat: 1 }, 1.4);
+      const parts = FX.confetti(document.getElementById("hk-conf"), 70, 3);
+      FX.burst(tl, parts, 1.1, 540, 900, { spread: 620, lift: 1000, fall: 1400, dur: 1.25 });
+      tl.to("#hk-text", { scale: 1.25, opacity: 0, duration: 0.18, ease: "power2.in" }, 2.17);
+      window.__timelines["hook"] = tl;
+    })();
+  </script>
+</template>

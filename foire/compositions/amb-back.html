@@ -1,0 +1,33 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #ab-halo {
+      position: absolute; left: 90px; top: 380px; width: 900px; height: 1200px; border-radius: 50%;
+      background: radial-gradient(ellipse at 50% 45%, rgba(255,197,49,.55) 0%, rgba(255,45,135,.32) 38%, rgba(155,92,255,0) 70%);
+      mix-blend-mode: screen; filter: blur(30px);
+    }
+    .ab-beam {
+      position: absolute; top: -200px; width: 260px; height: 1700px; transform-origin: 50% 0%;
+      background: linear-gradient(180deg, rgba(255,255,255,.55), rgba(155,92,255,.25) 45%, transparent 85%);
+      mix-blend-mode: screen; filter: blur(18px); opacity: .55;
+    }
+    #ab-beam1 { left: 60px; }
+    #ab-beam2 { left: 760px; background: linear-gradient(180deg, rgba(255,255,255,.5), rgba(255,45,135,.28) 45%, transparent 85%); }
+  </style>
+  <div id="root" data-composition-id="amb-back" data-width="1080" data-height="1920">
+    <div id="ab-halo"></div>
+    <div id="ab-beam1" class="ab-beam" data-layout-ignore></div>
+    <div id="ab-beam2" class="ab-beam" data-layout-ignore></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const D = 24.65;
+      tl.fromTo("#ab-halo", { opacity: 0.75, scale: 0.96 }, { keyframes: [{ opacity: 1, scale: 1.04, duration: 1.6, ease: "sine.inOut" }, { opacity: 0.75, scale: 0.96, duration: 1.6, ease: "sine.inOut" }], repeat: Math.floor(D / 3.2) }, 0);
+      tl.fromTo("#ab-beam1", { rotation: 28 }, { keyframes: [{ rotation: -14, duration: 2.6, ease: "sine.inOut" }, { rotation: 28, duration: 2.6, ease: "sine.inOut" }], repeat: Math.floor(D / 5.2) }, 0);
+      tl.fromTo("#ab-beam2", { rotation: -30 }, { keyframes: [{ rotation: 12, duration: 3.1, ease: "sine.inOut" }, { rotation: -30, duration: 3.1, ease: "sine.inOut" }], repeat: Math.floor(D / 6.2) }, 0);
+      tl.to({}, { duration: D }, 0);
+      window.__timelines["amb-back"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,52 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #12051f; }
+    #en-bg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; transform-origin: 50% 50%; }
+    #en-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18,5,31,.55), rgba(18,5,31,.82) 45%, rgba(18,5,31,.92)); }
+    #en-box { position: absolute; left: 120px; top: 470px; width: 768px; text-align: center; color: #fff; }
+    #en-k { font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 40px; letter-spacing: .3em; color: #ffc531; }
+    #en-t { margin-top: 18px; font-family: "Archivo Black", sans-serif; font-size: 112px; line-height: .98; text-shadow: 0 0 24px rgba(255,45,135,.9), 0 8px 0 #ff2d87; }
+    .en-row { margin: 0 auto; margin-top: 30px; width: 740px; height: 116px; border-radius: 26px; background: rgba(255,255,255,.96); color: #12051f;
+      display: flex; align-items: center; gap: 26px; padding: 0 36px; font-family: "Archivo Black", sans-serif; font-size: 48px; }
+    .en-ic { width: 70px; height: 70px; border-radius: 18px; background: #ff2d87; display: flex; align-items: center; justify-content: center; flex: none; }
+    #en-r1 { margin-top: 56px; }
+    #en-cta { margin-top: 56px; display: inline-block; padding: 24px 44px; border-radius: 70px; background: linear-gradient(90deg, #ff2d87, #ff6b1a);
+      font-family: "Archivo Black", sans-serif; font-size: 56px; white-space: nowrap; box-shadow: 0 16px 50px rgba(255,45,135,.6); }
+    #en-conf { position: absolute; inset: 0; }
+    #en-sub { margin-top: 18px; font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 34px; color: rgba(255,255,255,.85); }
+  </style>
+  <div id="root" data-composition-id="end" data-width="1080" data-height="1920">
+    <img id="en-bg" src="assets/bg-fair.jpg" alt="" />
+    <div id="en-shade"></div>
+    <div id="en-conf" data-layout-ignore></div>
+    <div id="en-box">
+      <div id="en-k">PENDANT LES FÊTES</div>
+      <div id="en-t">ON T'ATTEND !</div>
+      <div class="en-row" id="en-r1">
+        <div class="en-ic"><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2H7zm-2 8h14v10H5V10z"/></svg></div>
+        <span>DU 25 AU 27 DÉC.</span>
+      </div>
+      <div class="en-row" id="en-r2">
+        <div class="en-ic"><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></div>
+        <span data-var-text="place">OMNISPORTS</span>
+      </div>
+      <div id="en-cta">ABONNE-TOI</div>
+      <div id="en-sub">pour ne rien rater de la suite</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#en-bg", { scale: 1.2 }, { scale: 1.0, duration: 5, ease: "power1.out" }, 0);
+      tl.fromTo("#en-k", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 0.05);
+      tl.fromTo("#en-t", { scale: 2.2, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.32, ease: "power4.out" }, 0.15);
+      tl.fromTo(".en-row", { x: -900, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, stagger: 0.15, ease: "power4.out" }, 0.5);
+      tl.fromTo("#en-cta", { scale: 0.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(2.4)" }, 0.95);
+      tl.fromTo("#en-sub", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 1.2);
+      tl.to("#en-cta", { scale: 1.07, duration: 0.3, yoyo: true, repeat: 9, ease: "sine.inOut" }, 1.4);
+      const parts = FX.confetti(document.getElementById("en-conf"), 70, 33);
+      FX.burst(tl, parts, 0.1, 540, 1900, { spread: 640, lift: 1500, fall: 900, dur: 2.4 });
+      window.__timelines["end"] = tl;
+    })();
+  </script>
+</template>

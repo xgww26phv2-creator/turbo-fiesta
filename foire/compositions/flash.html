@@ -1,0 +1,20 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    #fl-white { position: absolute; inset: 0; background: #fff; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="flash" data-width="1080" data-height="1920">
+    <div id="fl-white" data-layout-ignore></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // Flash cuts on the big beats
+      [2.35, 9.6, 11.3, 22.25, 23.0, 27.0].forEach(function (t) {
+        tl.fromTo("#fl-white", { opacity: 0.85 }, { opacity: 0, duration: 0.28, ease: "power2.out", immediateRender: false }, t);
+      });
+      tl.to({}, { duration: 32 }, 0);
+      window.__timelines["flash"] = tl;
+    })();
+  </script>
+</template>

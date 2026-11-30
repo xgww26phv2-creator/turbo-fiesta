@@ -1,0 +1,83 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    /* Night-glass caption card: also hides the original burned-in captions on the presenter */
+    .card { position: absolute; left: 100px; top: 1030px; width: 880px; height: 244px; border-radius: 36px;
+      background: linear-gradient(rgba(20,6,34,.93), rgba(20,6,34,.93)) padding-box, linear-gradient(100deg, #ff2d87, #ffc531 55%, #9b5cff) border-box;
+      border: 4px solid transparent; box-shadow: 0 0 40px rgba(255,45,135,.45), 0 18px 50px rgba(0,0,0,.5); }
+    .cap { position: absolute; left: 140px; top: 1034px; width: 800px; height: 236px; display: flex; align-items: center; justify-content: center; text-align: center; }
+    .cap .in { font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 62px; line-height: 1.12; color: #fff; text-transform: uppercase; }
+    .cap .w { display: inline-block; }
+    .cap .k { color: #ffc531; margin: 0 .08em; }
+    .cap.big .in { font-family: "Archivo Black", sans-serif; font-size: 96px; line-height: 1; color: #ffc531; text-shadow: 0 0 24px rgba(255,197,49,.6); }
+    .cap.big .k { color: inherit; }
+    .cap.n2 .in { color: #ff6fae; text-shadow: 0 0 24px rgba(255,45,135,.7); }
+    .cap.n3 .in { color: #7ef7e9; font-size: 84px; text-shadow: 0 0 24px rgba(46,230,214,.6); }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div id="card-a" class="clip card" data-start="0.00" data-duration="7.25" data-track-index="0" data-layout-allow-caption-zone></div>
+    <div id="card-b" class="clip card" data-start="8.95" data-duration="10.25" data-track-index="0" data-layout-allow-caption-zone></div>
+    <div id="card-c" class="clip card" data-start="20.65" data-duration="4.00" data-track-index="0" data-layout-allow-caption-zone></div>
+    <div id="cap-c1" class="clip cap " data-start="0.00" data-duration="2.05" data-track-index="1" data-layout-allow-caption-zone><div class="in"><span class="w">UNE</span> <span class="w k">FOIRE</span> <span class="w">QUI</span> <span class="w">RASSEMBLE</span></div></div>
+    <div id="cap-c2" class="clip cap " data-start="2.05" data-duration="1.10" data-track-index="1" data-layout-allow-caption-zone><div class="in"><span class="w">LES</span> <span class="w k">JEUNES</span></div></div>
+    <div id="cap-c3" class="clip cap " data-start="3.15" data-duration="2.50" data-track-index="1" data-layout-allow-caption-zone><div class="in"><span class="w">DANS</span> <span class="w">UNE</span> <span class="w">CONVIVIALITÉ</span> <span class="w k">FESTIVE</span></div></div>
+    <div id="cap-c4" class="clip cap " data-start="5.65" data-duration="0.60" data-track-index="1" data-layout-allow-caption-zone><div class="in"><span class="w">D'UN</span> <span class="w">ÉPANOUISSEMENT</span></div></div>
+    <div id="cap-c5" class="clip cap " data-start="6.25" data-duration="1.00" data-track-index="1" data-layout-allow-caption-zone><div class="in"><span class="w">PENDANT</span> <span class="w">CES</span> <span class="w k">FÊTES</span></div></div>
+    <div id="cap-c6" class="clip cap " data-start="8.95" data-duration="1.60" data-track-index="1" data-layout-allow-caption-zone><div class="in"><span class="w">TU</span> <span class="w">ES</span> <span class="w">PARTICULIÈREMENT</span> <span class="w k">INVITÉ</span></div></div>
+    <div id="cap-c7" class="clip cap " data-start="10.55" data-duration="1.10" data-track-index="1" data-layout-allow-caption-zone><div class="in"><span class="w">À</span> <span class="w">CET</span> <span class="w k">ÉVÉNEMENT</span></div></div>
+    <div id="cap-c8" class="clip cap " data-start="11.65" data-duration="1.00" data-track-index="1" data-layout-allow-caption-zone><div class="in"><span class="w">QUI</span> <span class="w">SE</span> <span class="w">TIENDRA</span> <span class="w">À</span></div></div>
+    <div id="cap-c9" class="clip cap big" data-start="12.65" data-duration="1.30" data-track-index="1" data-layout-allow-caption-zone><div class="in"><span class="w k">OMNISPORTS</span></div></div>
+    <div id="cap-c10" class="clip cap " data-start="13.95" data-duration="1.70" data-track-index="1" data-layout-allow-caption-zone><div class="in"><span class="w">ON</span> <span class="w">PRÉPARE</span> <span class="w">UNE</span> <span class="w k">EXPÉRIENCE</span></div></div>
+    <div id="cap-c11" class="clip cap big n1" data-start="15.65" data-duration="0.70" data-track-index="1" data-layout-allow-caption-zone><div class="in"><span class="w k">DÉCOUVRIR</span></div></div>
+    <div id="cap-c12" class="clip cap big n2" data-start="16.35" data-duration="0.90" data-track-index="1" data-layout-allow-caption-zone><div class="in"><span class="w k">PARTAGER</span></div></div>
+    <div id="cap-c13" class="clip cap big n3" data-start="17.25" data-duration="0.70" data-track-index="1" data-layout-allow-caption-zone><div class="in"><span class="w k">VIVRE</span> <span class="w k">ENSEMBLE</span></div></div>
+    <div id="cap-c14" class="clip cap " data-start="17.95" data-duration="1.25" data-track-index="1" data-layout-allow-caption-zone><div class="in"><span class="w">ENTRE</span> <span class="w">NOS</span> <span class="w k">JEUNES</span></div></div>
+    <div id="cap-c15" class="clip cap " data-start="20.65" data-duration="1.60" data-track-index="1" data-layout-allow-caption-zone><div class="in"><span class="w">RESTE</span> <span class="w k">CONNECTÉ</span></div></div>
+    <div id="cap-c16" class="clip cap " data-start="22.25" data-duration="1.00" data-track-index="1" data-layout-allow-caption-zone><div class="in"><span class="w">ON</span> <span class="w">VA</span> <span class="w">TE</span> <span class="w">MONTRER</span></div></div>
+    <div id="cap-c17" class="clip cap " data-start="23.25" data-duration="1.40" data-track-index="1" data-layout-allow-caption-zone><div class="in"><span class="w">CE</span> <span class="w">QUI</span> <span class="w">SE</span> <span class="w k">PRÉPARE</span></div></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#card-a", { scaleX: 0.2, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.22, ease: "power3.out" }, 0.00);
+      tl.fromTo("#card-b", { scaleX: 0.2, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.22, ease: "power3.out" }, 8.95);
+      tl.fromTo("#card-c", { scaleX: 0.2, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.22, ease: "power3.out" }, 20.65);
+      tl.fromTo("#cap-c1 .w", { scale: 0.6, opacity: 0, y: 16 }, { scale: 1, opacity: 1, y: 0, duration: 0.16, stagger: 0.07, ease: "back.out(2.5)" }, 0.01);
+      tl.fromTo("#cap-c1 .k", { scale: 1 }, { scale: 1.12, duration: 0.15, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, 0.30);
+      tl.fromTo("#cap-c2 .w", { scale: 0.6, opacity: 0, y: 16 }, { scale: 1, opacity: 1, y: 0, duration: 0.16, stagger: 0.07, ease: "back.out(2.5)" }, 2.06);
+      tl.fromTo("#cap-c2 .k", { scale: 1 }, { scale: 1.12, duration: 0.15, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, 2.35);
+      tl.fromTo("#cap-c3 .w", { scale: 0.6, opacity: 0, y: 16 }, { scale: 1, opacity: 1, y: 0, duration: 0.16, stagger: 0.07, ease: "back.out(2.5)" }, 3.16);
+      tl.fromTo("#cap-c3 .k", { scale: 1 }, { scale: 1.12, duration: 0.15, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, 3.45);
+      tl.fromTo("#cap-c4 .w", { scale: 0.6, opacity: 0, y: 16 }, { scale: 1, opacity: 1, y: 0, duration: 0.16, stagger: 0.07, ease: "back.out(2.5)" }, 5.66);
+      tl.fromTo("#cap-c5 .w", { scale: 0.6, opacity: 0, y: 16 }, { scale: 1, opacity: 1, y: 0, duration: 0.16, stagger: 0.07, ease: "back.out(2.5)" }, 6.26);
+      tl.fromTo("#cap-c5 .k", { scale: 1 }, { scale: 1.12, duration: 0.15, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, 6.55);
+      tl.fromTo("#cap-c6 .w", { scale: 0.6, opacity: 0, y: 16 }, { scale: 1, opacity: 1, y: 0, duration: 0.16, stagger: 0.07, ease: "back.out(2.5)" }, 8.96);
+      tl.fromTo("#cap-c6 .k", { scale: 1 }, { scale: 1.12, duration: 0.15, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, 9.25);
+      tl.fromTo("#cap-c7 .w", { scale: 0.6, opacity: 0, y: 16 }, { scale: 1, opacity: 1, y: 0, duration: 0.16, stagger: 0.07, ease: "back.out(2.5)" }, 10.56);
+      tl.fromTo("#cap-c7 .k", { scale: 1 }, { scale: 1.12, duration: 0.15, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, 10.85);
+      tl.fromTo("#cap-c8 .w", { scale: 0.6, opacity: 0, y: 16 }, { scale: 1, opacity: 1, y: 0, duration: 0.16, stagger: 0.07, ease: "back.out(2.5)" }, 11.66);
+      tl.fromTo("#cap-c9 .w", { scale: 1.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.2, stagger: 0.08, ease: "power4.out" }, 12.66);
+      tl.fromTo("#cap-c9 .in", { x: 0 }, { keyframes: [{ x: -10, duration: 0.04 }, { x: 8, duration: 0.04 }, { x: 0, duration: 0.04 }] }, 12.85);
+      tl.fromTo("#cap-c10 .w", { scale: 0.6, opacity: 0, y: 16 }, { scale: 1, opacity: 1, y: 0, duration: 0.16, stagger: 0.07, ease: "back.out(2.5)" }, 13.96);
+      tl.fromTo("#cap-c10 .k", { scale: 1 }, { scale: 1.12, duration: 0.15, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, 14.25);
+      tl.fromTo("#cap-c11 .w", { scale: 1.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.2, stagger: 0.08, ease: "power4.out" }, 15.66);
+      tl.fromTo("#cap-c11 .in", { x: 0 }, { keyframes: [{ x: -10, duration: 0.04 }, { x: 8, duration: 0.04 }, { x: 0, duration: 0.04 }] }, 15.85);
+      tl.fromTo("#cap-c12 .w", { scale: 1.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.2, stagger: 0.08, ease: "power4.out" }, 16.36);
+      tl.fromTo("#cap-c12 .in", { x: 0 }, { keyframes: [{ x: -10, duration: 0.04 }, { x: 8, duration: 0.04 }, { x: 0, duration: 0.04 }] }, 16.55);
+      tl.fromTo("#cap-c13 .w", { scale: 1.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.2, stagger: 0.08, ease: "power4.out" }, 17.26);
+      tl.fromTo("#cap-c13 .in", { x: 0 }, { keyframes: [{ x: -10, duration: 0.04 }, { x: 8, duration: 0.04 }, { x: 0, duration: 0.04 }] }, 17.45);
+      tl.fromTo("#cap-c14 .w", { scale: 0.6, opacity: 0, y: 16 }, { scale: 1, opacity: 1, y: 0, duration: 0.16, stagger: 0.07, ease: "back.out(2.5)" }, 17.96);
+      tl.fromTo("#cap-c14 .k", { scale: 1 }, { scale: 1.12, duration: 0.15, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, 18.25);
+      tl.fromTo("#cap-c15 .w", { scale: 0.6, opacity: 0, y: 16 }, { scale: 1, opacity: 1, y: 0, duration: 0.16, stagger: 0.07, ease: "back.out(2.5)" }, 20.66);
+      tl.fromTo("#cap-c15 .k", { scale: 1 }, { scale: 1.12, duration: 0.15, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, 20.95);
+      tl.fromTo("#cap-c16 .w", { scale: 0.6, opacity: 0, y: 16 }, { scale: 1, opacity: 1, y: 0, duration: 0.16, stagger: 0.07, ease: "back.out(2.5)" }, 22.26);
+      tl.fromTo("#cap-c17 .w", { scale: 0.6, opacity: 0, y: 16 }, { scale: 1, opacity: 1, y: 0, duration: 0.16, stagger: 0.07, ease: "back.out(2.5)" }, 23.26);
+      tl.fromTo("#cap-c17 .k", { scale: 1 }, { scale: 1.12, duration: 0.15, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, 23.55);
+      tl.to("#card-a", { scaleX: 0.9, opacity: 0, duration: 0.15, ease: "power2.in" }, 7.09);
+      tl.to("#card-b", { scaleX: 0.9, opacity: 0, duration: 0.15, ease: "power2.in" }, 19.04);
+      tl.to("#card-c", { scaleX: 0.9, opacity: 0, duration: 0.15, ease: "power2.in" }, 24.49);
+      tl.to({}, { duration: 24.65 }, 0);
+      window.__timelines["captions"] = tl;
+    })();
+  </script>
+</template>
