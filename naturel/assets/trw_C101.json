@@ -1,0 +1,134 @@
+[
+  {
+    "text": "Rien",
+    "start": 0.05,
+    "end": 0.19,
+    "id": "w0"
+  },
+  {
+    "text": "n'est",
+    "start": 0.19,
+    "end": 0.42,
+    "id": "w1"
+  },
+  {
+    "text": "prévu",
+    "start": 0.42,
+    "end": 0.66,
+    "id": "w2"
+  },
+  {
+    "text": "pour",
+    "start": 0.66,
+    "end": 0.86,
+    "id": "w3"
+  },
+  {
+    "text": "ces",
+    "start": 0.86,
+    "end": 1.01,
+    "id": "w4"
+  },
+  {
+    "text": "fêtes,",
+    "start": 1.01,
+    "end": 1.34,
+    "id": "w5"
+  },
+  {
+    "text": "pas",
+    "start": 1.43,
+    "end": 1.49,
+    "id": "w6"
+  },
+  {
+    "text": "de",
+    "start": 1.49,
+    "end": 1.53,
+    "id": "w7"
+  },
+  {
+    "text": "panique.",
+    "start": 1.68,
+    "end": 2.34,
+    "id": "w8"
+  },
+  {
+    "text": "Retrouvez",
+    "start": 2.41,
+    "end": 2.9,
+    "id": "w9"
+  },
+  {
+    "text": "Jason",
+    "start": 2.9,
+    "end": 3.21,
+    "id": "w10"
+  },
+  {
+    "text": "Mood",
+    "start": 3.27,
+    "end": 3.43,
+    "id": "w11"
+  },
+  {
+    "text": "puis",
+    "start": 3.43,
+    "end": 3.77,
+    "id": "w12"
+  },
+  {
+    "text": "Vincent",
+    "start": 3.77,
+    "end": 4.18,
+    "id": "w13"
+  },
+  {
+    "text": "au",
+    "start": 4.18,
+    "end": 4.27,
+    "id": "w14"
+  },
+  {
+    "text": "27",
+    "start": 4.27,
+    "end": 4.73,
+    "id": "w15"
+  },
+  {
+    "text": "décembre",
+    "start": 4.73,
+    "end": 5.3,
+    "id": "w16"
+  },
+  {
+    "text": "au",
+    "start": 5.3,
+    "end": 5.42,
+    "id": "w17"
+  },
+  {
+    "text": "Stade",
+    "start": 5.42,
+    "end": 5.72,
+    "id": "w18"
+  },
+  {
+    "text": "Omnisport",
+    "start": 5.72,
+    "end": 6.21,
+    "id": "w19"
+  },
+  {
+    "text": "de",
+    "start": 6.32,
+    "end": 6.41,
+    "id": "w20"
+  },
+  {
+    "text": "Yaoundé.",
+    "start": 6.41,
+    "end": 7.07,
+    "id": "w21"
+  }
+]

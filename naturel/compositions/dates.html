@@ -1,0 +1,40 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    .nm { font-family: "Archivo Black", sans-serif; color: #fff; line-height: 1; letter-spacing: .01em; text-shadow: 0 2px 4px rgba(10,8,25,.35), 0 6px 26px rgba(10,8,25,.7); white-space: nowrap; }
+    .nm b { font-weight: normal; color: #ffc531; }
+    .chip { display: inline-block; padding: 14px 30px; border-radius: 999px; font-family: "Montserrat", sans-serif; font-weight: 800; letter-spacing: .04em; white-space: nowrap; }
+    .chip.gold { background: #ffc531; color: #16112b; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+    .chip.ink { background: rgba(18,14,38,.82); color: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+    #da-wrap { position: absolute; left: 120px; top: 360px; width: 768px; text-align: center; }
+    #da-row { display: flex; justify-content: center; gap: 22px; }
+    .da-n { font-family: "Archivo Black", sans-serif; font-size: 170px; line-height: 1; color: #fff; text-shadow: 0 8px 30px rgba(10,8,25,.4); }
+    .da-dot { font-family: "Archivo Black", sans-serif; font-size: 110px; line-height: 1.3; color: #ffc531; }
+    #da-m { margin-top: 6px; font-family: "Archivo Black", sans-serif; font-size: 96px; color: #ffc531; text-shadow: 0 6px 24px rgba(10,8,25,.4); letter-spacing: .03em; }
+    #da-p { margin-top: 22px; font-size: 32px; }
+  </style>
+  <div id="root" data-composition-id="dates" data-width="1080" data-height="1920">
+    <div id="da-wrap">
+      <div id="da-row">
+        <span class="da-n" id="da-25">25</span><span class="da-dot" id="da-d1">·</span>
+        <span class="da-n" id="da-26">26</span><span class="da-dot" id="da-d2">·</span>
+        <span class="da-n" id="da-27">27</span>
+      </div>
+      <div id="da-m">DÉCEMBRE</div>
+      <div><span id="da-p" class="chip ink" data-var-text="place">STADE OMNISPORTS · YAOUNDÉ</span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // spoken: 25 @2.31, 26 @2.68, 27 @3.40, décembre @3.87
+      [["#da-25", 2.28], ["#da-d1", 2.5], ["#da-26", 2.65], ["#da-d2", 3.1], ["#da-27", 3.37]].forEach(function (a) {
+        tl.fromTo(a[0], { opacity: 0, y: 40, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(2)" }, a[1]);
+      });
+      tl.fromTo("#da-m", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power4.out" }, 3.84);
+      tl.fromTo("#da-p", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(1.8)" }, 4.3);
+      tl.to({}, { duration: 5.3 }, 0);
+      window.__timelines["dates"] = tl;
+    })();
+  </script>
+</template>

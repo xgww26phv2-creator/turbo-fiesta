@@ -1,0 +1,43 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    .nm { font-family: "Archivo Black", sans-serif; color: #fff; line-height: 1; letter-spacing: .01em; text-shadow: 0 2px 4px rgba(10,8,25,.35), 0 6px 26px rgba(10,8,25,.7); white-space: nowrap; }
+    .nm b { font-weight: normal; color: #ffc531; }
+    .chip { display: inline-block; padding: 14px 30px; border-radius: 999px; font-family: "Montserrat", sans-serif; font-weight: 800; letter-spacing: .04em; white-space: nowrap; }
+    .chip.gold { background: #ffc531; color: #16112b; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+    .chip.ink { background: rgba(18,14,38,.82); color: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+    #en-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15,12,30,.55), rgba(15,12,30,.88) 55%, rgba(15,12,30,.95)); }
+    #en-wrap { position: absolute; left: 120px; top: 520px; width: 768px; text-align: center; }
+    #en-k { font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 36px; letter-spacing: .3em; color: #ffc531; }
+    #en-name { margin-top: 18px; font-size: 128px; }
+    #en-d { margin-top: 40px; font-size: 44px; }
+    #en-p { margin-top: 18px; font-size: 32px; background: rgba(255,255,255,.12); }
+    #en-cta { margin-top: 56px; font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 42px; color: #fff; }
+    #en-conf { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="end" data-width="1080" data-height="1920">
+    <div id="en-shade"></div>
+    <div id="en-conf" data-layout-ignore></div>
+    <div id="en-wrap">
+      <div id="en-k">ON T'ATTEND</div>
+      <div id="en-name" class="nm"><span data-var-text="name1">JAZER</span><br /><b data-var-text="name2">MOOD</b></div>
+      <div><span id="en-d" class="chip gold" data-var-text="dates">25 → 27 DÉCEMBRE</span></div>
+      <div><span id="en-p" class="chip ink" data-var-text="place">STADE OMNISPORTS · YAOUNDÉ</span></div>
+      <div id="en-cta">Invite ta team !</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#en-shade", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.out" }, 0);
+      tl.fromTo("#en-k", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 0.2);
+      tl.fromTo("#en-name", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.45, ease: "power4.out" }, 0.3);
+      tl.fromTo(["#en-d", "#en-p"], { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.32, stagger: 0.15, ease: "back.out(1.8)" }, 0.65);
+      tl.fromTo("#en-cta", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 1.05);
+      const parts = FX.confetti(document.getElementById("en-conf"), 46, 17);
+      FX.burst(tl, parts, 0.35, 540, 1900, { spread: 560, lift: 1400, fall: 900, dur: 2.6 });
+      tl.to({}, { duration: 3.25 }, 0);
+      window.__timelines["end"] = tl;
+    })();
+  </script>
+</template>

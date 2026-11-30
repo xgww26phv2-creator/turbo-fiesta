@@ -1,0 +1,62 @@
+[
+  {
+    "text": "Je",
+    "start": 0,
+    "end": 0.25,
+    "id": "w0"
+  },
+  {
+    "text": "tiens",
+    "start": 0.25,
+    "end": 0.91,
+    "id": "w1"
+  },
+  {
+    "text": "à",
+    "start": 0.91,
+    "end": 0.96,
+    "id": "w2"
+  },
+  {
+    "text": "dire",
+    "start": 1.07,
+    "end": 1.52,
+    "id": "w3"
+  },
+  {
+    "text": "que",
+    "start": 1.57,
+    "end": 1.73,
+    "id": "w4"
+  },
+  {
+    "text": "25,",
+    "start": 2.31,
+    "end": 2.68,
+    "id": "w5"
+  },
+  {
+    "text": "26",
+    "start": 2.68,
+    "end": 3.19,
+    "id": "w6"
+  },
+  {
+    "text": "et",
+    "start": 3.19,
+    "end": 3.29,
+    "id": "w7"
+  },
+  {
+    "text": "27",
+    "start": 3.4,
+    "end": 3.87,
+    "id": "w8"
+  },
+  {
+    "text": "décembre.",
+    "start": 3.87,
+    "end": 4.81,
+    "id": "w9"
+  }
+]

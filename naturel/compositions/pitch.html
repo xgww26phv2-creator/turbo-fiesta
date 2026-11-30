@@ -1,0 +1,29 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    .nm { font-family: "Archivo Black", sans-serif; color: #fff; line-height: 1; letter-spacing: .01em; text-shadow: 0 2px 4px rgba(10,8,25,.35), 0 6px 26px rgba(10,8,25,.7); white-space: nowrap; }
+    .nm b { font-weight: normal; color: #ffc531; }
+    .chip { display: inline-block; padding: 14px 30px; border-radius: 999px; font-family: "Montserrat", sans-serif; font-weight: 800; letter-spacing: .04em; white-space: nowrap; }
+    .chip.gold { background: #ffc531; color: #16112b; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+    .chip.ink { background: rgba(18,14,38,.82); color: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+    #pi-wrap { position: absolute; left: 120px; top: 300px; width: 768px; text-align: center; }
+    #pi-name { font-size: 96px; }
+    #pi-sub { margin-top: 18px; font-size: 34px; }
+  </style>
+  <div id="root" data-composition-id="pitch" data-width="1080" data-height="1920">
+    <div id="pi-wrap">
+      <div id="pi-name" class="nm"><span data-var-text="name1">JAZER</span> <b data-var-text="name2">MOOD</b></div>
+      <div><span id="pi-sub" class="chip gold">C'EST TON RENDEZ-VOUS</span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // local: name 7.28, "c'est ton rendez-vous" 8.40
+      tl.fromTo("#pi-name", { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power4.out" }, 7.24);
+      tl.fromTo("#pi-sub", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(1.8)" }, 8.38);
+      tl.to({}, { duration: 9.38 }, 0);
+      window.__timelines["pitch"] = tl;
+    })();
+  </script>
+</template>

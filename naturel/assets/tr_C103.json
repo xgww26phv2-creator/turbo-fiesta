@@ -1,0 +1,140 @@
+[
+  {
+    "id": "w0",
+    "text": "Tu",
+    "start": 0.24,
+    "end": 0.4
+  },
+  {
+    "id": "w1",
+    "text": "veux",
+    "start": 0.56,
+    "end": 0.8
+  },
+  {
+    "id": "w2",
+    "text": "te",
+    "start": 0.8,
+    "end": 0.96
+  },
+  {
+    "id": "w3",
+    "text": "faire",
+    "start": 0.96,
+    "end": 1.2
+  },
+  {
+    "id": "w4",
+    "text": "de",
+    "start": 1.2,
+    "end": 1.28
+  },
+  {
+    "id": "w5",
+    "text": "l'argent,",
+    "start": 1.28,
+    "end": 2.08
+  },
+  {
+    "id": "w6",
+    "text": "gagner",
+    "start": 2.08,
+    "end": 2.56
+  },
+  {
+    "id": "w7",
+    "text": "des",
+    "start": 2.56,
+    "end": 2.72
+  },
+  {
+    "id": "w8",
+    "text": "partenariats,",
+    "start": 2.72,
+    "end": 3.76
+  },
+  {
+    "id": "w9",
+    "text": "trouver",
+    "start": 3.76,
+    "end": 4.24
+  },
+  {
+    "id": "w10",
+    "text": "un",
+    "start": 4.4,
+    "end": 4.56
+  },
+  {
+    "id": "w11",
+    "text": "prochain",
+    "start": 4.56,
+    "end": 4.96
+  },
+  {
+    "id": "w12",
+    "text": "financement",
+    "start": 4.96,
+    "end": 5.6
+  },
+  {
+    "id": "w13",
+    "text": "pour",
+    "start": 5.6,
+    "end": 5.76
+  },
+  {
+    "id": "w14",
+    "text": "ton",
+    "start": 5.76,
+    "end": 5.92
+  },
+  {
+    "id": "w15",
+    "text": "prochain",
+    "start": 5.92,
+    "end": 6.24
+  },
+  {
+    "id": "w16",
+    "text": "projet.",
+    "start": 6.24,
+    "end": 6.8
+  },
+  {
+    "id": "w17",
+    "text": "Alors,",
+    "start": 6.8,
+    "end": 7.28
+  },
+  {
+    "id": "w18",
+    "text": "Jazem",
+    "start": 7.28,
+    "end": 7.92
+  },
+  {
+    "id": "w19",
+    "text": "Mousse",
+    "start": 8,
+    "end": 8.4
+  },
+  {
+    "id": "w20",
+    "text": "c'est",
+    "start": 8.4,
+    "end": 8.56
+  },
+  {
+    "id": "w21",
+    "text": "ton",
+    "start": 8.56,
+    "end": 8.64
+  },
+  {
+    "id": "w22",
+    "text": "rendez-vous.",
+    "start": 8.8,
+    "end": 9.28
+  }
+]

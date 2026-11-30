@@ -1,0 +1,62 @@
+[
+  {
+    "id": "w0",
+    "text": "The",
+    "start": 0.62,
+    "end": 0.78
+  },
+  {
+    "id": "w1",
+    "text": "chien",
+    "start": 0.94,
+    "end": 1.1
+  },
+  {
+    "id": "w2",
+    "text": "said",
+    "start": 1.5,
+    "end": 1.58
+  },
+  {
+    "id": "w3",
+    "text": "that",
+    "start": 1.74,
+    "end": 1.82
+  },
+  {
+    "id": "w4",
+    "text": "vingt-cinq,",
+    "start": 2.14,
+    "end": 3.02
+  },
+  {
+    "id": "w5",
+    "text": "vingt",
+    "start": 3.02,
+    "end": 3.34
+  },
+  {
+    "id": "w6",
+    "text": "six",
+    "start": 3.34,
+    "end": 3.5
+  },
+  {
+    "id": "w7",
+    "text": "et",
+    "start": 3.66,
+    "end": 3.82
+  },
+  {
+    "id": "w8",
+    "text": "vingt-sept",
+    "start": 3.82,
+    "end": 4.3
+  },
+  {
+    "id": "w9",
+    "text": "disembark.",
+    "start": 4.38,
+    "end": 5.18
+  }
+]
