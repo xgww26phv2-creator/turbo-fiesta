@@ -1,37 +1,38 @@
 <template>
   <style>
     #root { position: absolute; inset: 0; overflow: hidden; }
-    .nm { font-family: "Archivo Black", sans-serif; color: #fff; line-height: 1; white-space: nowrap; -webkit-text-stroke: 6px rgba(0,0,0,.5); paint-order: stroke fill; text-shadow: 0 2px 4px rgba(0,0,0,.35), 0 6px 26px rgba(0,0,0,.65); }
-    .nm b { font-weight: normal; color: #ff5cad; }
-    .pill { display: inline-flex; align-items: center; gap: 14px; padding: 14px 28px; border-radius: 999px; background: rgba(0,0,0,.82); color: #fff; font-family: "Montserrat", sans-serif; font-weight: 800; letter-spacing: .03em; white-space: nowrap; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
-    #en-sh { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.5), rgba(0,0,0,.86) 50%, rgba(0,0,0,.94)); }
-    #en-w { position: absolute; left: 120px; top: 520px; width: 768px; text-align: center; }
-    #en-n { font-size: 128px; }
-    #en-d { margin-top: 36px; font-size: 40px; background: #ff5cad; color: #0a0a0a; }
-    #en-p { margin-top: 16px; font-size: 32px; }
-    #en-c { margin-top: 44px; display: inline-flex; align-items: center; gap: 16px; font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 38px; color: #fff; }
-    #en-c svg { width: 42px; height: 42px; }
-    #en-conf { position: absolute; inset: 0; }
+    #en-n { position: absolute; left: 120px; top: 296px; width: 768px; text-align: center; font-family: "Archivo Black", sans-serif; font-size: 96px; line-height: 1; color: #0a0a0a; white-space: nowrap; }
+    #en-n b { font-weight: normal; color: #fff; }
+    .stk { position: absolute; padding: 14px 24px; border-radius: 16px; font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 28px; letter-spacing: .02em; white-space: nowrap; box-shadow: 0 10px 26px rgba(0,0,0,.28); }
+    .stk.blk { background: #0a0a0a; color: #fff; }
+    .stk.wht { background: #fff; color: #0a0a0a; border: 4px solid #0a0a0a; }
+    .stk.pnk { background: #ff2e93; color: #fff; border: 4px solid #fff; }
+    #st-q { left: 120px; top: 452px; padding: 18px 26px 16px; border-radius: 22px; }
+    #st-q big { display: block; font-size: 40px; line-height: 1.1; }
+    #st-q small { display: block; margin-top: 4px; font-size: 28px; font-weight: 700; color: #ff8cc6; }
+    #st-q::after { content: ""; position: absolute; left: 46px; bottom: -18px; border-width: 20px 16px 0 16px; border-style: solid; border-color: #0a0a0a transparent transparent transparent; }
+    #st-1 { left: 560px; top: 620px; }
+    #st-2 { left: 124px; top: 830px; }
+    #st-3 { left: 430px; top: 990px; }
+    #st-4 { left: 132px; top: 1130px; }
   </style>
   <div id="root" data-composition-id="end" data-width="1080" data-height="1920">
-    <div id="en-sh"></div>
-    <div id="en-conf" data-layout-ignore></div>
-    <div id="en-w">
-      <div id="en-n" class="nm"><span data-var-text="name1">JAZER</span><br /><b data-var-text="name2">MOOD</b></div>
-      <div><span id="en-d" class="pill">25 → 27 DÉCEMBRE</span></div>
-      <div><span id="en-p" class="pill">STADE OMNISPORTS · YAOUNDÉ</span></div>
-      <div id="en-c"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ff5cad" d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H8l-4 4V5a2 2 0 0 1 2-2z"/></svg>Écris ton mood en commentaire</div>
-    </div>
+    <div id="en-n"><span data-var-text="name1">JAZER</span> <b data-var-text="name2">MOOD</b></div>
+    <div class="stk blk" id="st-q"><big>T'ES QUELLE TEAM ?</big><small>Réponds en commentaire</small></div>
+    <div class="stk wht" id="st-1">TEAM AMBIANCE</div>
+    <div class="stk pnk" id="st-2">TEAM RETROUVAILLES</div>
+    <div class="stk wht" id="st-3">TEAM NOUVELLE RENCONTRE</div>
+    <div class="stk blk" id="st-4">TEAM NOUVELLE DÉCOUVERTE</div>
   </div>
   <script>
     (function () {
       const tl = gsap.timeline({ paused: true });
-      tl.fromTo("#en-sh", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0);
-      tl.fromTo("#en-n", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.45, ease: "power4.out" }, 0.2);
-      tl.fromTo(["#en-d", "#en-p"], { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.3, stagger: 0.12, ease: "back.out(1.8)" }, 0.5);
-      tl.fromTo("#en-c", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(1.8)" }, 0.75);
-      const p = FX.confetti(document.getElementById("en-conf"), 40, 41);
-      FX.burst(tl, p, 0.3, 540, 1900, { spread: 520, lift: 1400, fall: 900, dur: 2.4 });
+      // local 0 = 23.33. polaroid lands at ~0.87
+      tl.fromTo("#en-n", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, 0.75);
+      tl.fromTo("#st-q", { opacity: 0, scale: 0.4, rotation: -16 }, { opacity: 1, scale: 1, rotation: -6, duration: 0.4, ease: "back.out(2.2)" }, 1.0);
+      [["#st-1", 7], ["#st-2", -5], ["#st-3", 6], ["#st-4", -4]].forEach(function (a, i) {
+        tl.fromTo(a[0], { opacity: 0, scale: 1.6, rotation: a[1] * 3 }, { opacity: 1, scale: 1, rotation: a[1], duration: 0.28, ease: "back.out(2.6)" }, 1.4 + i * 0.16);
+      });
       tl.to({}, { duration: 4.07 }, 0);
       window.__timelines["end"] = tl;
     })();
