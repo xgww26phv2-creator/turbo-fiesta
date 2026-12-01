@@ -1,0 +1,28 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    .cm { position: absolute; left: 150px; top: 330px; width: 708px; display: flex; gap: 20px; align-items: flex-start; padding: 22px 26px; border-radius: 28px; background: rgba(255,255,255,.95); box-shadow: 0 14px 40px rgba(0,0,0,.25); font-family: "Montserrat", sans-serif; color: #15131c; }
+    .av { width: 64px; height: 64px; border-radius: 50%; flex: none; background: linear-gradient(135deg, #ffc531, #ff6b1a); }
+    .who { font-weight: 700; font-size: 28px; color: #6b6878; }
+    .txt { margin-top: 4px; font-weight: 700; font-size: 36px; line-height: 1.25; min-height: 45px; }
+    .txt b { display: block; color: #2f6bff; font-weight: 800; }
+    #cm-caret { display: inline-block; width: 3px; height: 36px; background: #15131c; vertical-align: -6px; margin-left: 2px; }
+  </style>
+  <div id="root" data-composition-id="comment" data-width="1080" data-height="1920">
+    <div class="cm" id="cm1"><div class="av"></div><div><div class="who">Toi · à l'instant</div><div class="txt"><span id="cm-t">Team ambiance !</span><i id="cm-caret"></i><b id="cm-tag">@mon_partenaire</b></div></div></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const full = "Team ambiance !", el = document.getElementById("cm-t");
+      tl.fromTo("#cm1", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.6)" }, 0.2);
+      const o = { n: 0 };
+      tl.fromTo(o, { n: 0 }, { n: full.length, duration: 1.0, ease: "none", onUpdate: function () { el.textContent = full.slice(0, Math.round(o.n)); } }, 0.45);
+      tl.fromTo("#cm-tag", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.25, ease: "back.out(2)" }, 2.3);
+      tl.set("#cm-caret", { display: "none" }, 2.3);
+      tl.fromTo("#cm-caret", { opacity: 1 }, { keyframes: [{ opacity: 0, duration: 0.25 }, { opacity: 1, duration: 0.25 }], repeat: 3 }, 0.45);
+      tl.to({}, { duration: 4.6 }, 0);
+      window.__timelines["comment"] = tl;
+    })();
+  </script>
+</template>

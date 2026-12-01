@@ -1,0 +1,62 @@
+[
+  {
+    "text": "Écris",
+    "start": 0.01,
+    "end": 0.35,
+    "id": "w0"
+  },
+  {
+    "text": "ton",
+    "start": 0.35,
+    "end": 0.55,
+    "id": "w1"
+  },
+  {
+    "text": "mot",
+    "start": 0.65,
+    "end": 0.77,
+    "id": "w2"
+  },
+  {
+    "text": "dans",
+    "start": 0.77,
+    "end": 1.05,
+    "id": "w3"
+  },
+  {
+    "text": "le",
+    "start": 1.05,
+    "end": 1.12,
+    "id": "w4"
+  },
+  {
+    "text": "commentaire",
+    "start": 1.2,
+    "end": 1.92,
+    "id": "w5"
+  },
+  {
+    "text": "et",
+    "start": 1.92,
+    "end": 2.25,
+    "id": "w6"
+  },
+  {
+    "text": "choisis",
+    "start": 2.25,
+    "end": 2.64,
+    "id": "w7"
+  },
+  {
+    "text": "ton",
+    "start": 2.79,
+    "end": 2.87,
+    "id": "w8"
+  },
+  {
+    "text": "partenaire.",
+    "start": 2.87,
+    "end": 3.78,
+    "id": "w9"
+  }
+]

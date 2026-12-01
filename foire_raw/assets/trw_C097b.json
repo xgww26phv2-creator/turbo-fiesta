@@ -1,0 +1,140 @@
+[
+  {
+    "text": "«",
+    "start": 0,
+    "end": 0.1,
+    "id": "w0"
+  },
+  {
+    "text": "Team",
+    "start": 0.34,
+    "end": 0.44,
+    "id": "w1"
+  },
+  {
+    "text": "ambiance",
+    "start": 0.53,
+    "end": 1.13,
+    "id": "w2"
+  },
+  {
+    "text": "»,",
+    "start": 1.13,
+    "end": 1.455,
+    "id": "w3"
+  },
+  {
+    "text": "«",
+    "start": 1.455,
+    "end": 1.78,
+    "id": "w4"
+  },
+  {
+    "text": "Team",
+    "start": 1.78,
+    "end": 1.91,
+    "id": "w5"
+  },
+  {
+    "text": "nouvelle",
+    "start": 1.91,
+    "end": 2.42,
+    "id": "w6"
+  },
+  {
+    "text": "rencontre",
+    "start": 2.42,
+    "end": 2.97,
+    "id": "w7"
+  },
+  {
+    "text": "»",
+    "start": 2.97,
+    "end": 3.09,
+    "id": "w8"
+  },
+  {
+    "text": "ou",
+    "start": 3.09,
+    "end": 3.3,
+    "id": "w9"
+  },
+  {
+    "text": "encore",
+    "start": 3.3,
+    "end": 3.7,
+    "id": "w10"
+  },
+  {
+    "text": "«",
+    "start": 3.7,
+    "end": 3.84,
+    "id": "w11"
+  },
+  {
+    "text": "Team",
+    "start": 3.84,
+    "end": 4,
+    "id": "w12"
+  },
+  {
+    "text": "ancienne",
+    "start": 4.16,
+    "end": 4.57,
+    "id": "w13"
+  },
+  {
+    "text": "rencontre",
+    "start": 4.57,
+    "end": 5.2,
+    "id": "w14"
+  },
+  {
+    "text": "»",
+    "start": 5.2,
+    "end": 5.21,
+    "id": "w15"
+  },
+  {
+    "text": "pour",
+    "start": 5.35,
+    "end": 5.4,
+    "id": "w16"
+  },
+  {
+    "text": "ne",
+    "start": 5.4,
+    "end": 5.49,
+    "id": "w17"
+  },
+  {
+    "text": "pas",
+    "start": 5.49,
+    "end": 5.63,
+    "id": "w18"
+  },
+  {
+    "text": "dire",
+    "start": 5.63,
+    "end": 5.75,
+    "id": "w19"
+  },
+  {
+    "text": "«",
+    "start": 5.75,
+    "end": 5.85,
+    "id": "w20"
+  },
+  {
+    "text": "retrouvailles",
+    "start": 5.85,
+    "end": 6.44,
+    "id": "w21"
+  },
+  {
+    "text": "».",
+    "start": 6.44,
+    "end": 6.61,
+    "id": "w22"
+  }
+]

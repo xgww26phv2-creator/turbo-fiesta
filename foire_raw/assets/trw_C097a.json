@@ -1,0 +1,80 @@
+[
+  {
+    "text": "Dans",
+    "start": 0.03,
+    "end": 0.22,
+    "id": "w0"
+  },
+  {
+    "text": "Maud",
+    "start": 0.22,
+    "end": 0.44,
+    "id": "w1"
+  },
+  {
+    "text": "de",
+    "start": 0.44,
+    "end": 0.55,
+    "id": "w2"
+  },
+  {
+    "text": "Noël,",
+    "start": 0.55,
+    "end": 0.88,
+    "id": "w3"
+  },
+  {
+    "text": "c'est",
+    "start": 0.88,
+    "end": 1.02,
+    "id": "w4"
+  },
+  {
+    "text": "lequel?",
+    "start": 1.15,
+    "end": 1.72,
+    "id": "w5"
+  },
+  {
+    "text": "Je",
+    "start": 1.75,
+    "end": 1.91,
+    "id": "w6"
+  },
+  {
+    "text": "sais",
+    "start": 1.91,
+    "end": 2.29,
+    "id": "w7"
+  },
+  {
+    "text": "plutôt,",
+    "start": 2.29,
+    "end": 2.92,
+    "id": "w8"
+  },
+  {
+    "text": "c'est",
+    "start": 2.92,
+    "end": 3.14,
+    "id": "w9"
+  },
+  {
+    "text": "une",
+    "start": 3.14,
+    "end": 3.16,
+    "id": "w10"
+  },
+  {
+    "text": "nouvelle",
+    "start": 3.49,
+    "end": 3.63,
+    "id": "w11"
+  },
+  {
+    "text": "découverte.",
+    "start": 3.72,
+    "end": 4.2,
+    "id": "w12"
+  }
+]

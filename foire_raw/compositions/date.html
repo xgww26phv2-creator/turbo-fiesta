@@ -1,0 +1,28 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    .nm { font-family: "Archivo Black", sans-serif; color: #fff; line-height: 1; white-space: nowrap; -webkit-text-stroke: 6px rgba(14,13,20,.5); paint-order: stroke fill; text-shadow: 0 2px 4px rgba(10,8,20,.35), 0 6px 26px rgba(10,8,20,.65); }
+    .nm b { font-weight: normal; color: #ffc531; }
+    .pill { display: inline-flex; align-items: center; gap: 14px; padding: 14px 28px; border-radius: 999px; background: rgba(14,13,20,.82); color: #fff; font-family: "Montserrat", sans-serif; font-weight: 800; letter-spacing: .03em; white-space: nowrap; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+    #dt-q { position: absolute; left: 120px; top: 340px; width: 768px; text-align: center; font-size: 60px; }
+    #dt { position: absolute; left: 120px; top: 320px; width: 768px; text-align: center; }
+    #dt-n { font-size: 116px; }
+    #dt-d { margin-top: 22px; font-size: 40px; background: #ffc531; color: #15131c; }
+  </style>
+  <div id="root" data-composition-id="date" data-width="1080" data-height="1920">
+    <div id="dt-q" class="nm">PEU IMPORTE<br /><b>TON MOOD</b></div>
+    <div id="dt"><div id="dt-n" class="nm"><span data-var-text="name1">JAZER</span><br /><b data-var-text="name2">MOOD</b></div><div><span id="dt-d" class="pill">25 → 27 DÉCEMBRE</span></div></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // local 0 = 10.67. "peu importe ton mood" 1.34 ; JAZER MOOD 5.0 ; "du 25" 6.2
+      tl.fromTo("#dt-q", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.35, ease: "expo.out" }, 1.32);
+      tl.to("#dt-q", { opacity: 0, y: -20, duration: 0.2, ease: "power2.in" }, 4.7);
+      tl.fromTo("#dt-n", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power4.out" }, 4.98);
+      tl.fromTo("#dt-d", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.32, ease: "back.out(1.8)" }, 6.18);
+      tl.to({}, { duration: 8.06 }, 0);
+      window.__timelines["date"] = tl;
+    })();
+  </script>
+</template>
