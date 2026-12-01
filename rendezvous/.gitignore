@@ -1,0 +1,4 @@
+.hyperframes/
+.media/
+node_modules/
+renders/*/

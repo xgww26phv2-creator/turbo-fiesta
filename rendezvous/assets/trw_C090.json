@@ -1,0 +1,92 @@
+[
+  {
+    "text": "On",
+    "start": 0,
+    "end": 0.12,
+    "id": "w0"
+  },
+  {
+    "text": "retrouvera",
+    "start": 0.12,
+    "end": 0.87,
+    "id": "w1"
+  },
+  {
+    "text": "des",
+    "start": 0.87,
+    "end": 0.91,
+    "id": "w2"
+  },
+  {
+    "text": "activités",
+    "start": 1.23,
+    "end": 1.69,
+    "id": "w3"
+  },
+  {
+    "text": "telles",
+    "start": 1.78,
+    "end": 2.08,
+    "id": "w4"
+  },
+  {
+    "text": "que",
+    "start": 2.22,
+    "end": 2.43,
+    "id": "w5"
+  },
+  {
+    "text": "foire",
+    "start": 2.43,
+    "end": 2.83,
+    "id": "w6"
+  },
+  {
+    "text": "exposition,",
+    "start": 2.83,
+    "end": 3.8,
+    "id": "w7"
+  },
+  {
+    "text": "battle",
+    "start": 4.16,
+    "end": 4.52,
+    "id": "w8"
+  },
+  {
+    "text": "dance,",
+    "start": 4.57,
+    "end": 5.14,
+    "id": "w9"
+  },
+  {
+    "text": "chasse",
+    "start": 5.21,
+    "end": 5.36,
+    "id": "w10"
+  },
+  {
+    "text": "au",
+    "start": 5.36,
+    "end": 5.45,
+    "id": "w11"
+  },
+  {
+    "text": "trésor,",
+    "start": 5.45,
+    "end": 6.05,
+    "id": "w12"
+  },
+  {
+    "text": "concert",
+    "start": 6.34,
+    "end": 6.92,
+    "id": "w13"
+  },
+  {
+    "text": "géant.",
+    "start": 6.92,
+    "end": 7.34,
+    "id": "w14"
+  }
+]

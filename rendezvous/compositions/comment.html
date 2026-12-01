@@ -1,0 +1,30 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    .cm { position: absolute; left: 140px; width: 728px; display: flex; gap: 20px; align-items: flex-start; padding: 22px 26px; border-radius: 28px; background: rgba(255,255,255,.95); box-shadow: 0 14px 40px rgba(0,0,0,.25); font-family: "Montserrat", sans-serif; color: #15131c; }
+    .av { width: 64px; height: 64px; border-radius: 50%; flex: none; }
+    .who { font-weight: 700; font-size: 28px; color: #6b6878; }
+    .txt { margin-top: 4px; font-weight: 700; font-size: 34px; line-height: 1.25; min-height: 42px; }
+    #cm1 { top: 320px; } #cm2 { top: 470px; left: 200px; width: 668px; }
+    #cm1 .av { background: linear-gradient(135deg, #ffc531, #ff6b1a); }
+    #cm2 .av { background: linear-gradient(135deg, #7c5cff, #2ec5e6); }
+    #cm-caret { display: inline-block; width: 3px; height: 34px; background: #15131c; vertical-align: -5px; margin-left: 2px; }
+  </style>
+  <div id="root" data-composition-id="comment" data-width="1080" data-height="1920">
+    <div class="cm" id="cm1"><div class="av"></div><div><div class="who">Toi · à l'instant</div><div class="txt"><span id="cm-t">Moi c'est la battle dance !</span><i id="cm-caret"></i></div></div></div>
+    <div class="cm" id="cm2"><div class="av"></div><div><div class="who">Ton ami(e)</div><div class="txt">Concert géant direct !!</div></div></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const full = "Moi c'est la battle dance !", el = document.getElementById("cm-t");
+      tl.fromTo("#cm1", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.6)" }, 0.25);
+      const o = { n: 0 };
+      tl.fromTo(o, { n: 0 }, { n: full.length, duration: 1.3, ease: "none", onUpdate: function () { el.textContent = full.slice(0, Math.round(o.n)); } }, 0.6);
+      tl.fromTo("#cm-caret", { opacity: 1 }, { keyframes: [{ opacity: 0, duration: 0.25 }, { opacity: 1, duration: 0.25 }], repeat: 9 }, 0.6);
+      tl.fromTo("#cm2", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.6)" }, 2.6);
+      tl.to({}, { duration: 5.3 }, 0);
+      window.__timelines["comment"] = tl;
+    })();
+  </script>
+</template>

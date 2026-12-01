@@ -1,0 +1,37 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    .nm { font-family: "Archivo Black", sans-serif; color: #fff; line-height: 1; white-space: nowrap; -webkit-text-stroke: 6px rgba(14,13,20,.5); paint-order: stroke fill; text-shadow: 0 2px 4px rgba(10,8,20,.35), 0 6px 26px rgba(10,8,20,.65); }
+    .nm b { font-weight: normal; color: #ffc531; }
+    .pill { display: inline-flex; align-items: center; gap: 14px; padding: 14px 28px; border-radius: 999px; background: rgba(14,13,20,.82); color: #fff; font-family: "Montserrat", sans-serif; font-weight: 800; letter-spacing: .03em; white-space: nowrap; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+    #en-sh { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14,13,20,.5), rgba(14,13,20,.86) 50%, rgba(14,13,20,.94)); }
+    #en-w { position: absolute; left: 120px; top: 520px; width: 768px; text-align: center; }
+    #en-n { font-size: 128px; }
+    #en-d { margin-top: 36px; font-size: 38px; background: #ffc531; color: #15131c; }
+    #en-c { margin-top: 48px; display: inline-flex; align-items: center; gap: 16px; font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 40px; color: #fff; }
+    #en-c svg { width: 44px; height: 44px; }
+    #en-conf { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="end" data-width="1080" data-height="1920">
+    <div id="en-sh"></div>
+    <div id="en-conf" data-layout-ignore></div>
+    <div id="en-w">
+      <div id="en-n" class="nm"><span data-var-text="name1">JAZER</span><br /><b data-var-text="name2">MOOD</b></div>
+      <div><span id="en-d" class="pill">25 → 27 DÉC. · YAOUNDÉ</span></div>
+      <div id="en-c"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffc531" d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H8l-4 4V5a2 2 0 0 1 2-2z"/></svg>Dis-nous en commentaire</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#en-sh", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0);
+      tl.fromTo("#en-n", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.45, ease: "power4.out" }, 0.2);
+      tl.fromTo("#en-d", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(1.8)" }, 0.55);
+      tl.fromTo("#en-c", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(1.8)" }, 0.8);
+      const p = FX.confetti(document.getElementById("en-conf"), 40, 29);
+      FX.burst(tl, p, 0.3, 540, 1900, { spread: 520, lift: 1400, fall: 900, dur: 2.4 });
+      tl.to({}, { duration: 3.55 }, 0);
+      window.__timelines["end"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,80 @@
+[
+  {
+    "id": "w0",
+    "text": "retrovera",
+    "start": 0.32,
+    "end": 0.96
+  },
+  {
+    "id": "w1",
+    "text": "these",
+    "start": 1.12,
+    "end": 1.36
+  },
+  {
+    "id": "w2",
+    "text": "activities",
+    "start": 1.36,
+    "end": 1.76
+  },
+  {
+    "id": "w3",
+    "text": "telles",
+    "start": 1.84,
+    "end": 2.16
+  },
+  {
+    "id": "w4",
+    "text": "que",
+    "start": 2.16,
+    "end": 2.32
+  },
+  {
+    "id": "w5",
+    "text": "foir",
+    "start": 2.48,
+    "end": 2.96
+  },
+  {
+    "id": "w6",
+    "text": "exposition,",
+    "start": 3.12,
+    "end": 3.92
+  },
+  {
+    "id": "w7",
+    "text": "battle,",
+    "start": 3.92,
+    "end": 5.12
+  },
+  {
+    "id": "w8",
+    "text": "chasse",
+    "start": 5.12,
+    "end": 5.36
+  },
+  {
+    "id": "w9",
+    "text": "au",
+    "start": 5.52,
+    "end": 5.68
+  },
+  {
+    "id": "w10",
+    "text": "trésor,",
+    "start": 5.68,
+    "end": 6.32
+  },
+  {
+    "id": "w11",
+    "text": "concert",
+    "start": 6.32,
+    "end": 6.8
+  },
+  {
+    "id": "w12",
+    "text": "géant.",
+    "start": 6.88,
+    "end": 7.44
+  }
+]

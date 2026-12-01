@@ -1,0 +1,38 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    .nm { font-family: "Archivo Black", sans-serif; color: #fff; line-height: 1; white-space: nowrap; -webkit-text-stroke: 6px rgba(14,13,20,.5); paint-order: stroke fill; text-shadow: 0 2px 4px rgba(10,8,20,.35), 0 6px 26px rgba(10,8,20,.65); }
+    .nm b { font-weight: normal; color: #ffc531; }
+    .pill { display: inline-flex; align-items: center; gap: 14px; padding: 14px 28px; border-radius: 999px; background: rgba(14,13,20,.82); color: #fff; font-family: "Montserrat", sans-serif; font-weight: 800; letter-spacing: .03em; white-space: nowrap; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+    #pg-k { position: absolute; left: 120px; top: 320px; width: 768px; text-align: center; font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 36px; letter-spacing: .3em; color: #ffc531; text-shadow: 0 3px 14px rgba(10,8,20,.6); }
+    .pg-i { position: absolute; left: 120px; top: 378px; width: 768px; text-align: center; font-size: 74px; }
+    .pg-i small { display: block; font-family: "Montserrat", sans-serif; font-size: 30px; letter-spacing: .2em; color: #ffc531; margin-bottom: 8px; }
+    #pg-dots { position: absolute; left: 120px; top: 560px; width: 768px; display: flex; justify-content: center; gap: 14px; }
+    .pg-d { width: 46px; height: 8px; border-radius: 4px; background: rgba(255,255,255,.45); }
+  </style>
+  <div id="root" data-composition-id="program" data-width="1080" data-height="1920">
+    <div id="pg-k">AU PROGRAMME</div>
+    <div class="pg-i nm" id="pg-1">FOIRE EXPO</div>
+    <div class="pg-i nm" id="pg-2">BATTLE DANCE</div>
+    <div class="pg-i nm" id="pg-3">CHASSE AU TRÉSOR</div>
+    <div class="pg-i nm" id="pg-4">CONCERT <b>GÉANT</b></div>
+    <div id="pg-dots"><i class="pg-d" id="pg-d1"></i><i class="pg-d" id="pg-d2"></i><i class="pg-d" id="pg-d3"></i><i class="pg-d" id="pg-d4"></i></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // local 0 = 15.4. items at abs 17.13, 18.86, 19.91, 21.04 -> 1.73, 3.46, 4.51, 5.64
+      tl.fromTo("#pg-k", { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 0.5);
+      tl.fromTo("#pg-dots", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.6);
+      const at = [1.7, 3.43, 4.48, 5.61];
+      at.forEach(function (t, i) {
+        const id = "#pg-" + (i + 1);
+        tl.fromTo(id, { opacity: 0, y: 30, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.26, ease: "power4.out" }, t);
+        if (i < 3) tl.to(id, { opacity: 0, y: -24, duration: 0.16, ease: "power2.in" }, at[i + 1] - 0.14);
+        tl.fromTo("#pg-d" + (i + 1), { backgroundColor: "rgba(255,255,255,.45)" }, { backgroundColor: "#ffc531", duration: 0.15 }, t);
+      });
+      tl.to({}, { duration: 6.75 }, 0);
+      window.__timelines["program"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,74 @@
+[
+  {
+    "id": "w0",
+    "text": "Dites",
+    "start": 0.16,
+    "end": 0.64
+  },
+  {
+    "id": "w1",
+    "text": "en",
+    "start": 0.64,
+    "end": 0.88
+  },
+  {
+    "id": "w2",
+    "text": "commentaire",
+    "start": 0.88,
+    "end": 1.28
+  },
+  {
+    "id": "w3",
+    "text": "laquelle",
+    "start": 1.52,
+    "end": 2.08
+  },
+  {
+    "id": "w4",
+    "text": "les",
+    "start": 2.08,
+    "end": 2.24
+  },
+  {
+    "id": "w5",
+    "text": "activités",
+    "start": 2.24,
+    "end": 2.64
+  },
+  {
+    "id": "w6",
+    "text": "vous",
+    "start": 2.64,
+    "end": 2.8
+  },
+  {
+    "id": "w7",
+    "text": "voulez",
+    "start": 2.8,
+    "end": 3.12
+  },
+  {
+    "id": "w8",
+    "text": "découvrir",
+    "start": 3.12,
+    "end": 3.76
+  },
+  {
+    "id": "w9",
+    "text": "pendant",
+    "start": 3.76,
+    "end": 4.08
+  },
+  {
+    "id": "w10",
+    "text": "cette",
+    "start": 4.08,
+    "end": 4.4
+  },
+  {
+    "id": "w11",
+    "text": "foire.",
+    "start": 4.4,
+    "end": 5.28
+  }
+]

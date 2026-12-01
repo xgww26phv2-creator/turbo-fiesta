@@ -1,0 +1,34 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    .nm { font-family: "Archivo Black", sans-serif; color: #fff; line-height: 1; white-space: nowrap; -webkit-text-stroke: 6px rgba(14,13,20,.5); paint-order: stroke fill; text-shadow: 0 2px 4px rgba(10,8,20,.35), 0 6px 26px rgba(10,8,20,.65); }
+    .nm b { font-weight: normal; color: #ffc531; }
+    .pill { display: inline-flex; align-items: center; gap: 14px; padding: 14px 28px; border-radius: 999px; background: rgba(14,13,20,.82); color: #fff; font-family: "Montserrat", sans-serif; font-weight: 800; letter-spacing: .03em; white-space: nowrap; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+    #cr-name { position: absolute; left: 120px; top: 340px; width: 768px; text-align: center; font-size: 100px; }
+    #cr-stat { position: absolute; left: 120px; top: 320px; width: 768px; text-align: center; }
+    #cr-num { font-size: 150px; }
+    #cr-lbl { margin-top: 10px; font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 46px; letter-spacing: .22em; color: #fff; text-shadow: 0 4px 18px rgba(10,8,20,.6); }
+    #cr-fete { position: absolute; left: 120px; top: 360px; width: 768px; text-align: center; font-size: 140px; }
+  </style>
+  <div id="root" data-composition-id="crowd" data-width="1080" data-height="1920">
+    <div id="cr-name" class="nm"><span data-var-text="name1">JAZER</span> <b data-var-text="name2">MOOD</b></div>
+    <div id="cr-stat"><div id="cr-num" class="nm">+<span id="cr-n">0</span></div><div id="cr-lbl">JEUNES</div></div>
+    <div id="cr-fete" class="nm">LA <b>FÊTE.</b></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // local 0 = 7.65. Name 0.04; "plus de 25 000 jeunes" 2.88-4.2; "la fête" 6.5
+      tl.fromTo("#cr-name", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.4, ease: "power4.out" }, 0.04);
+      tl.to("#cr-name", { opacity: 0, duration: 0.2 }, 2.6);
+      tl.fromTo("#cr-stat", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 2.85);
+      const n = { v: 0 }, el = document.getElementById("cr-n");
+      tl.fromTo(n, { v: 0 }, { v: 25000, duration: 1.1, ease: "power2.out", onUpdate: function () { el.textContent = Math.round(n.v / 100) * 100 === 0 ? "0" : (Math.round(n.v / 100) * 100).toLocaleString("fr-FR").replace(/ | /g, " "); } }, 2.9);
+      tl.to("#cr-stat", { opacity: 0, y: -20, duration: 0.25 }, 5.9);
+      tl.fromTo("#cr-fete", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.28, ease: "power4.out" }, 6.48);
+      tl.to("#cr-fete", { opacity: 0, duration: 0.25 }, 7.45);
+      tl.to({}, { duration: 7.75 }, 0);
+      window.__timelines["crowd"] = tl;
+    })();
+  </script>
+</template>
