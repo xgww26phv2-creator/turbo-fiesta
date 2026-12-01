@@ -9,7 +9,7 @@
       return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
     };
   }
-  const PALETTE = ["#FFC531", "#FF2D87", "#FF6B1A", "#9B5CFF", "#2EE6D6", "#FFFFFF"];
+  const PALETTE = ["#FF5CAD", "#FF8CC6", "#FFFFFF", "#0A0A0A", "#FF2E93", "#FFC2E0"];
 
   /* Builds n confetti pieces inside `box` (untimed children, animated by the caller's timeline). */
   function confetti(box, n, seed) {
